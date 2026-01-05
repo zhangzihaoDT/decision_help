@@ -1,0 +1,125 @@
+.container {
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.step-container, .card, .result-container {
+  width: 100%;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1);
+  box-sizing: border-box;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  color: #666;
+  text-align: center;
+  margin-bottom: 60rpx;
+}
+
+.scenario-input {
+  width: 100%;
+  height: 200rpx;
+  border: 1px solid #eee;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  margin-bottom: 40rpx;
+  box-sizing: border-box;
+  font-size: 32rpx;
+}
+
+.btn-primary, .btn-next, .btn-restart {
+  background-color: #07c160;
+  color: white;
+  width: 100%;
+  border-radius: 40rpx;
+  font-weight: bold;
+  margin-top: 20rpx;
+}
+
+.card-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 40rpx;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 20rpx;
+}
+
+.question-block {
+  margin-bottom: 40rpx;
+}
+
+.question {
+  font-size: 32rpx;
+  margin-bottom: 20rpx;
+  color: #333;
+}
+
+.options {
+  display: flex;
+  gap: 20rpx;
+}
+
+.option {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx;
+  border: 1px solid #ddd;
+  border-radius: 8rpx;
+  color: #666;
+  font-size: 30rpx;
+}
+
+.option.selected {
+  background-color: #e6f7ef;
+  border-color: #07c160;
+  color: #07c160;
+  font-weight: bold;
+}
+
+.result-container {
+  text-align: center;
+  padding-top: 80rpx;
+  padding-bottom: 80rpx;
+}
+
+.result-icon {
+  font-size: 100rpx;
+  margin-bottom: 40rpx;
+}
+
+.result-action {
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  color: #333;
+}
+
+.result-reason {
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 60rpx;
+}
+
+.result-green .result-action { color: #07c160; }
+.result-yellow .result-action { color: #f6c000; }
+.result-red .result-action { color: #fa5151; }
+
+.history-link {
+  margin-top: 40rpx;
+  text-align: center;
+  color: #576b95;
+  font-size: 28rpx;
+  text-decoration: underline;
+}

@@ -1,0 +1,93 @@
+<view class="container">
+  <!-- Step 0: Input -->
+  <view wx:if="{{currentStep === 0}}" class="step-container">
+    <view class="title">决策小助手</view>
+    <view class="subtitle">30秒完成一个不后悔的决策</view>
+    <textarea class="scenario-input" placeholder="请描述您当前纠结的决策场景..." bindinput="inputScenario" value="{{scenario}}"></textarea>
+    <button class="btn-primary" bindtap="start">开始判断</button>
+    <view class="history-link" bindtap="viewLogs">查看历史记录</view>
+  </view>
+
+  <!-- Step 1: Card 1 -->
+  <view wx:if="{{currentStep === 1}}" class="card">
+    <view class="card-title">① 我现在该不该动？</view>
+    
+    <view class="question-block">
+      <view class="question">1. 这件事 能不能回滚？</view>
+      <view class="options">
+        <view class="option {{card1.q1 === true ? 'selected' : ''}}" bindtap="selectOption" data-card="1" data-question="q1" data-value="{{true}}">能</view>
+        <view class="option {{card1.q1 === false ? 'selected' : ''}}" bindtap="selectOption" data-card="1" data-question="q1" data-value="{{false}}">不能</view>
+      </view>
+    </view>
+
+    <view class="question-block">
+      <view class="question">2. 不做，情况 会不会自然变好？</view>
+      <view class="options">
+        <view class="option {{card1.q2 === true ? 'selected' : ''}}" bindtap="selectOption" data-card="1" data-question="q2" data-value="{{true}}">会</view>
+        <view class="option {{card1.q2 === false ? 'selected' : ''}}" bindtap="selectOption" data-card="1" data-question="q2" data-value="{{false}}">不会</view>
+      </view>
+    </view>
+
+    <button class="btn-next" bindtap="submitCard1">下一步</button>
+  </view>
+
+  <!-- Step 2: Card 2 -->
+  <view wx:if="{{currentStep === 2}}" class="card">
+    <view class="card-title">② 我是不是被推着做？</view>
+    
+    <view class="question-block">
+      <view class="question">1. 我是因为 焦虑/比较/建议 才想动吗？</view>
+      <view class="options">
+        <view class="option {{card2.q1 === true ? 'selected' : ''}}" bindtap="selectOption" data-card="2" data-question="q1" data-value="{{true}}">是</view>
+        <view class="option {{card2.q1 === false ? 'selected' : ''}}" bindtap="selectOption" data-card="2" data-question="q1" data-value="{{false}}">不是</view>
+      </view>
+    </view>
+
+    <view class="question-block">
+      <view class="question">2. 如果没人知道，我还会做吗？</view>
+      <view class="options">
+        <view class="option {{card2.q2 === true ? 'selected' : ''}}" bindtap="selectOption" data-card="2" data-question="q2" data-value="{{true}}">会</view>
+        <view class="option {{card2.q2 === false ? 'selected' : ''}}" bindtap="selectOption" data-card="2" data-question="q2" data-value="{{false}}">不会</view>
+      </view>
+    </view>
+
+    <button class="btn-next" bindtap="submitCard2">下一步</button>
+  </view>
+
+  <!-- Step 3: Card 3 -->
+  <view wx:if="{{currentStep === 3}}" class="card">
+    <view class="card-title">③ 如果错了，我扛不扛得住？</view>
+    
+    <view class="question-block">
+      <view class="question">1. 最坏结果 我是否清楚？</view>
+      <view class="options">
+        <view class="option {{card3.q1 === true ? 'selected' : ''}}" bindtap="selectOption" data-card="3" data-question="q1" data-value="{{true}}">清楚</view>
+        <view class="option {{card3.q1 === false ? 'selected' : ''}}" bindtap="selectOption" data-card="3" data-question="q1" data-value="{{false}}">不清楚</view>
+      </view>
+    </view>
+
+    <view class="question-block">
+      <view class="question">2. 最坏结果 是否不可逆？</view>
+      <view class="options">
+        <view class="option {{card3.q2 === true ? 'selected' : ''}}" bindtap="selectOption" data-card="3" data-question="q2" data-value="{{true}}">是</view>
+        <view class="option {{card3.q2 === false ? 'selected' : ''}}" bindtap="selectOption" data-card="3" data-question="q2" data-value="{{false}}">否</view>
+      </view>
+    </view>
+
+    <button class="btn-next" bindtap="submitCard3">下一步</button>
+  </view>
+
+  <!-- Step 4: Result -->
+  <view wx:if="{{currentStep === 4}}" class="result-container result-{{result.color}}">
+    <view class="result-icon" wx:if="{{result.color === 'green'}}">🟢</view>
+    <view class="result-icon" wx:if="{{result.color === 'yellow'}}">🟡</view>
+    <view class="result-icon" wx:if="{{result.color === 'red'}}">🔴</view>
+    
+    <view class="result-action">{{result.action}}</view>
+    <view class="result-reason">{{result.reason}}</view>
+    
+    <button class="btn-restart" bindtap="restart">再测一个</button>
+    <view class="history-link" bindtap="viewLogs">查看历史记录</view>
+  </view>
+
+</view>

@@ -1,0 +1,18 @@
+<view class="container log-list">
+  <view class="log-header">
+    <text>历史决策记录</text>
+    <view class="clear-btn" bindtap="clearLogs">清空</view>
+  </view>
+  
+  <block wx:for="{{logs}}" wx:key="timestamp">
+    <view class="log-item">
+      <view class="log-time">{{item.timeFormatted}}</view>
+      <view class="log-scenario">{{item.scenario}}</view>
+      <view class="log-result result-{{item.result.color}}">
+        <text class="result-tag">{{item.result.action}}</text>
+      </view>
+    </view>
+  </block>
+  
+  <view wx:if="{{logs.length === 0}}" class="empty-tip">暂无记录</view>
+</view>
